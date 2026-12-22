@@ -518,6 +518,7 @@ def default_scenarios() -> List[Scenario]:
         S('R', 'N + 3 локации, T=10 с, k=2', **{**B, 'check': 'deep', 'remediation': 'auto', 'failover': True, 'locations': 3, 'interval': 10.0, 'threshold': 2}),
         S('S', 'Агрессивная: 1 локация, T=15 с, k=1', **{**B, 'check': 'deep', 'remediation': 'auto', 'failover': True, 'interval': 15.0, 'threshold': 1}),
         S('T', 'O без критерия времени отклика', **{**B, 'check': 'deep', 'remediation': 'auto', 'failover': True, 'locations': 3, 'interval': 30.0, 'rt_limit': None}),
+        S('U', 'Q с периодом 7 с', **{**B, 'check': 'deep', 'remediation': 'auto', 'failover': True, 'locations': 3, 'interval': 7.0, 'threshold': 2}),
     ]
     return sc
 

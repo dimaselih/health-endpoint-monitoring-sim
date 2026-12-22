@@ -97,9 +97,9 @@ with tab1:
 # ------------------------------------------------------------------ эксперимент
 with tab2:
     st.write('Повторные прогоны выбранных сценариев с начальными числами seed, seed+1, …  '
-             'Для повторения исследования: сценарии A–T, 30 прогонов, начальное число 31400.')
-    chosen = st.multiselect('Сценарии', list(SCEN), default=['A', 'B', 'N', 'Q'], format_func=lambda k: f'{k}: {SCEN[k].title}')
-    reps = st.number_input('Число прогонов на сценарий', 1, 100, 10)
+             'Для повторения исследования: сценарии A–U, 400 прогонов, начальное число 31400.')
+    chosen = st.multiselect('Сценарии', list(SCEN), default=['A', 'B', 'N', 'U'], format_func=lambda k: f'{k}: {SCEN[k].title}')
+    reps = st.number_input('Число прогонов на сценарий', 1, 400, 10)
     seed0 = st.number_input('Первое начальное число', value=31400, step=1, key='s0')
     if st.button('Выполнить эксперимент') and chosen:
         rows = []
@@ -118,7 +118,7 @@ with tab2:
         st.dataframe(agg, use_container_width=True)
         st.download_button('Скачать все прогоны (CSV)', df.to_csv(index=False).encode('utf-8'), 'runs.csv')
     if (RES / 'summary.csv').exists():
-        with st.expander('Сохранённые результаты 600 прогонов (сценарии A–T)'):
+        with st.expander('Сохранённые результаты 8400 прогонов (сценарии A–U)'):
             st.dataframe(pd.read_csv(RES / 'summary.csv')[['scenario', 'k1_mttd', 'k2_detect_share', 'k3_false_per_day',
                                                            'k4_avail', 'k5_equiv_min', 'k6_probe_share_pct', 'k7_cost']].round(4),
                          use_container_width=True)

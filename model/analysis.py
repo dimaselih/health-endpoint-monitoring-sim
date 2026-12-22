@@ -37,7 +37,7 @@ def hw(x):
 def fig_kpis(summ):
     names = list(summ['scenario'])
     x = np.arange(len(names))
-    good = {'N', 'O', 'P', 'Q', 'R'}
+    good = {'N', 'O', 'P', 'Q', 'R', 'U'}
     col = ['#1f7a3f' if n in good else ('#c0392b' if n in ('A', 'S', 'T', 'G') else '#2c6fbb') for n in names]
     fig, ax = plt.subplots(2, 2, figsize=(12.5, 7.6))
     # K1
@@ -99,7 +99,7 @@ FACTORS = [
     ('Глубокая проверка вместо поверхностной', 'B', 'J'), ('Локации 1 → 3', 'B', 'K'), ('Локации 1 → 5', 'B', 'L'),
     ('Автоустранение вместо оператора', 'B', 'M'), ('Глубокая проверка + автоустранение + переключение БД', 'B', 'N'),
     ('N → O: 3 локации и T = 30 с', 'N', 'O'), ('O → Q: T = 15 с и k = 2', 'O', 'Q'), ('Q → R: T = 10 с', 'Q', 'R'),
-    ('Q → S: 1 локация и k = 1', 'Q', 'S'), ('O → T: без критерия времени отклика', 'O', 'T'), ('Без мониторинга → базовая', 'A', 'B'),
+    ('R → U: T = 7 с', 'R', 'U'), ('Q → U: T = 7 с вместо 15 с', 'Q', 'U'), ('Q → S: 1 локация и k = 1', 'Q', 'S'), ('O → T: без критерия времени отклика', 'O', 'T'), ('Без мониторинга → базовая', 'A', 'B'),
 ]
 
 
@@ -115,10 +115,10 @@ def factor_table(runs):
 
 
 def fig_run():
-    """Хронология сутки прогона сценария Q: крупным планом окна вокруг отказов (состояния, ротация, доля неуспешных запросов)."""
+    """Хронология сутки прогона сценария U: крупным планом окна вокруг отказов (состояния, ротация, доля неуспешных запросов)."""
     import health_model as hm
     env = Env()
-    sc = [s for s in default_scenarios() if s.name == 'Q'][0]
+    sc = [s for s in default_scenarios() if s.name == 'U'][0]
     res, sim = run_once(env, sc, 31400, record=True)
     best, cnt = int(env.warmup_d), 0
     for d in range(int(env.warmup_d), int(env.warmup_d + env.window_d)):

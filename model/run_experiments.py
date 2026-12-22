@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Вычислительный эксперимент: 20 сценариев × 30 прогонов (начальные числа 31400–31429).
+"""Вычислительный эксперимент: 21 сценарий × 400 прогонов (начальные числа 31400–31799).
 Запуск:  python run_experiments.py   ->  results/runs.csv, results/summary.csv"""
 import math
 import sys
@@ -15,7 +15,7 @@ from health_model import Env, default_scenarios, run_once
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / 'results'
 RES.mkdir(exist_ok=True)
-SEED0, REPS = 31400, 30
+SEED0, REPS = 31400, 400
 
 
 def _job(args):
@@ -23,7 +23,7 @@ def _job(args):
     return run_once(env, sc, seed)
 
 
-def run_all(env=None, scenarios=None, reps=REPS, seed0=SEED0, processes=None):
+def run_all(env=None, scenarios=None, reps=REPS, seed0=SEED0, processes=6):
     env = env or Env()
     scenarios = scenarios or default_scenarios()
     jobs = [(env, sc, seed0 + r) for sc in scenarios for r in range(reps)]
