@@ -9,3 +9,4 @@ __pycache__/
 model/build_rpz.py
 model/build_rpz_lib.py
 model/coauthor.py
+*.toc.json
