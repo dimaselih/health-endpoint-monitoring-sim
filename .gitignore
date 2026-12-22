@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+.venv/
+.streamlit/
+
+# расчётно-пояснительная записка и скрипты её сборки (содержат персональные данные)
+*.docx
+*.pdf
+model/build_rpz.py
+model/build_rpz_lib.py
+model/coauthor.py
