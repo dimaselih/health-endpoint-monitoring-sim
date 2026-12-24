@@ -64,7 +64,7 @@ with tab1:
         k[2].metric('K3 ложных тревог в сутки', f"{res['k3_false_per_day']:.2f}")
         k[3].metric('K4 доступность запросов, %', f"{100 * res['k4_avail']:.3f}")
         k[4].metric('K5 эквивалентный простой, мин', f"{res['k5_equiv_min']:.1f}")
-        k[5].metric('K7 затраты, тыс. руб.', f"{res['k7_cost'] / 1000:.0f}")
+        k[5].metric('K7 затраты, тыс. у.е.', f"{res['k7_cost'] / 1000:.0f}")
 
         t_day0 = (env.warmup_d + day - 1) * 86400.0
         t_day1 = t_day0 + 86400.0

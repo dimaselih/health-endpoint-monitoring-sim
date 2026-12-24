@@ -77,10 +77,10 @@ class Env:
     window_d: float = 30.0                # окно наблюдения, сут
     tail_d: float = 1.0                   # добавка на завершение исходов когорты, сут
     # экономика (учебные значения)
-    loss_per_min: float = 4000.0          # потери от полной недоступности, руб/мин
-    false_alarm_cost: float = 1200.0      # стоимость разбора ложной тревоги, руб
-    probe_price_shallow: float = 0.0015   # цена одной поверхностной проверки, руб
-    probe_price_deep: float = 0.0040      # цена одной глубокой проверки (с нагрузкой на БД), руб
+    loss_per_min: float = 4000.0          # потери от полной недоступности, у.е./мин
+    false_alarm_cost: float = 1200.0      # стоимость разбора ложной тревоги, у.е.
+    probe_price_shallow: float = 0.0015   # цена одной поверхностной проверки, у.е.
+    probe_price_deep: float = 0.0040      # цена одной глубокой проверки (с нагрузкой на БД), у.е.
     # служебное
     random_faults: bool = True            # False – только отказы из списка scripted (для тестов)
     scripted: Optional[list] = None       # [{'t':..., 'kind': 'crash'|'deg'|'db', 'inst': i, 'dur':..., 'factor':...}]

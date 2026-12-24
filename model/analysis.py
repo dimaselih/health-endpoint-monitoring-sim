@@ -80,7 +80,7 @@ def fig_pareto(summ):
         ax.annotate(r['scenario'], (r['k1_mttd'], r['k7_cost'] / 1000), textcoords='offset points', xytext=(5, 4), fontsize=9)
     ax.set_yscale('log'); ax.set_xscale('log')
     ax.axvline(LIM['mttd'], color='k', ls='--', lw=.9); ax.text(LIM['mttd'] * 1.03, 2.5e3, 'K1 ≤ 60 с', fontsize=8)
-    ax.set_xlabel('Среднее время обнаружения K1, с (лог. шкала)'); ax.set_ylabel('Суммарные затраты K7, тыс. руб. за 30 сут (лог. шкала)')
+    ax.set_xlabel('Среднее время обнаружения K1, с (лог. шкала)'); ax.set_ylabel('Суммарные затраты K7, тыс. у.е. за 30 сут (лог. шкала)')
     ax.set_title('Затраты и скорость обнаружения по сценариям'); ax.grid(alpha=.3, which='both')
     fig.tight_layout(); fig.savefig(RES / 'fig_pareto.png', dpi=150); plt.close(fig)
 
